@@ -53,3 +53,11 @@ button{font-size:14px;margin:0 12px 12px 0}
 .home p{margin-bottom:45px}
 }
 @media(max-width:390px){.logo svg{display:none}}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+main{width:100%;flex:1;margin:0 auto}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 22px;padding:14px 5%;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer a{padding:12px 0;color:#f5f6ee}
+.legal{max-width:760px;margin:clamp(32px,6vw,88px) auto;padding:0 6%}
+.legal h1{font-size:clamp(32px,5vw,56px)}
+.legal h2{font-size:clamp(22px,3vw,28px);margin-top:36px}
+.legal a{color:var(--lime);text-decoration:underline;text-underline-offset:4px}

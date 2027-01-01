@@ -21,8 +21,11 @@ def page(path, title, body):
 <link rel="stylesheet" href="{prefix}style.css">
 <nav><a class="logo" href="{prefix}index.html"><svg width="34" height="23" viewBox="0 0 34 23" aria-hidden="true"><path d="M2 20 13 4l5 8 5-6 9 14H2ZM13 20l5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg> fmaur.ch</a>
 <a class="{'active' if not path else ''}" href="{prefix}index.html">Start</a>
-<a class="{'active' if path else ''}" href="{prefix}touren/index.html">Touren</a></nav>
-<main>{body}</main></html>""", encoding="utf8")
+<a class="{'active' if path.startswith('touren') else ''}" href="{prefix}touren/index.html">Touren</a></nav>
+<main>{body}</main>
+<footer><span>© Fabian Mauron</span>
+<a href="{prefix}impressum/index.html">Impressum &amp; Datenschutz</a></footer>
+</html>""", encoding="utf8")
 
 
 def route(file):
@@ -52,6 +55,25 @@ grades = {
     "Schneeschuhtour": r"WT[1-6]",
     "Hochtour": r"(?:L|WS|ZS|S|SS|AS|EX)[+-]?",
 }
+page("impressum", "Impressum &amp; Datenschutz", """
+<article class="legal">
+<h1>Impressum &amp; Datenschutz</h1>
+<p>Ich betreibe fmaur.ch als private Website. Verantwortlich für die Inhalte
+und die Bearbeitung von Personendaten bin ich, Fabian Mauron.</p>
+<a href="mailto:accounts@fmaur.ch">accounts@fmaur.ch</a>
+<h2>Besuch der Website</h2>
+<p>Diese Website wird bei Hostfactory (OptimaNet Schweiz AG) gehostet.
+Zur Auslieferung der Seiten und für den sicheren Betrieb verarbeitet der Anbieter
+technische Daten wie deine IP-Adresse, den Zeitpunkt des Zugriffs und die aufgerufene Seite.
+Je nach Hosting-Einstellung erstellt Hostfactory daraus auch Zugriffsstatistiken.</p>
+<p>Ich setze keine eigenen Analyse- oder Werbedienste ein. Bilder und GPS-Strecken
+werden direkt von dieser Website geladen.</p>
+<h2>E-Mail und Datenschutzfragen</h2>
+<p>Wenn du mir schreibst, verwende ich deine E-Mail-Adresse und deine Nachricht,
+um deine Anfrage zu bearbeiten. Über die oben genannte Adresse kannst du auch
+Auskunft über deine Daten oder deren Berichtigung verlangen.</p>
+</article>""")
+
 entries = []
 for folder in (root / "touren").iterdir():
     if not folder.is_dir():

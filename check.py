@@ -16,6 +16,8 @@ class Links(HTMLParser):
             self.tracks += 1
         for key, value in attrs:
             if key in ("href", "src"):
+                if tag == "a" and key == "href" and value == "mailto:accounts@fmaur.ch":
+                    continue
                 target = (self.page.parent / value).resolve()
                 if not target.is_relative_to(DIST) or not target.is_file():
                     raise ValueError(f"Ungültiger Link in {self.page}: {value}")
@@ -23,7 +25,7 @@ class Links(HTMLParser):
 
 def check():
     tours = {p.name for p in (ROOT / "touren").iterdir() if p.is_dir()}
-    expected = {"index.html", "style.css", "touren/index.html"}
+    expected = {"index.html", "style.css", "touren/index.html", "impressum/index.html"}
     expected.update(f"touren/{slug}/index.html" for slug in tours)
     expected.update(f"touren/{slug}/titel.jpg" for slug in tours
                     if (ROOT / "touren" / slug / "titel.jpg").is_file())
