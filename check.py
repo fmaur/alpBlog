@@ -25,6 +25,8 @@ def check():
     tours = {p.name for p in (ROOT / "touren").iterdir() if p.is_dir()}
     expected = {"index.html", "style.css", "touren/index.html"}
     expected.update(f"touren/{slug}/index.html" for slug in tours)
+    expected.update(f"touren/{slug}/titel.jpg" for slug in tours
+                    if (ROOT / "touren" / slug / "titel.jpg").is_file())
     files = {p.relative_to(DIST).as_posix(): p for p in DIST.rglob("*") if p.is_file()}
     if not tours or files.keys() != expected:
         raise ValueError(f"Touren oder Dateien prüfen: {expected ^ files.keys()}")

@@ -18,6 +18,10 @@ werden nicht in die Seite kopiert. Start und Ende können trotzdem erkennbar sei
 1. Einen Unterordner von touren kopieren und einen eindeutigen Namen wie 2026-07-12-rigi geben.
    Der Name wird Teil der Adresse. Nach der Veröffentlichung beibehalten.
 2. In tour.json Titel, Datum (JJJJ-MM-TT), Kennzahlen und Schwierigkeit ersetzen.
+   Für art sind Wanderung (T1–T6), Schneeschuhtour (WT1–WT6) und Hochtour
+   (L, WS, ZS, S, SS, AS, EX mit optionalem + oder -) vorgesehen.
+   Das optionale titel.jpg durch ein optimiertes Bild ohne private Metadaten ersetzen
+   oder weglassen. Es wird unverändert in die Website kopiert.
    Die Werte sind redaktionelle Angaben. Sie werden nicht aus der Strecke berechnet.
 3. In bericht.txt den Text mit Leerzeilen zwischen Absätzen erfassen.
 4. track.gpx durch den geprüften Export ersetzen. Private Endpunkte vorher entfernen.
