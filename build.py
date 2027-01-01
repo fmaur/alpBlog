@@ -1,4 +1,5 @@
 from datetime import date
+from hashlib import sha256
 from html import escape
 import json
 from math import cos, radians
@@ -8,6 +9,8 @@ from xml.etree import ElementTree
 
 root = Path(__file__).resolve().parent
 out = root / "dist"
+css = (root / "style.css").read_bytes()
+css_version = sha256(css).hexdigest()[:12]
 
 
 def page(path, title, body):
@@ -18,7 +21,7 @@ def page(path, title, body):
 <html lang="de-CH"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · fmaur.ch</title>
-<link rel="stylesheet" href="{prefix}style.css">
+<link rel="stylesheet" href="{prefix}style.css?v={css_version}">
 <nav><a class="logo" href="{prefix}index.html"><svg width="34" height="23" viewBox="0 0 34 23" aria-hidden="true"><path d="M2 20 13 4l5 8 5-6 9 14H2ZM13 20l5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg> fmaur.ch</a>
 <a class="{'active' if not path else ''}" href="{prefix}index.html">Start</a>
 <a class="{'active' if path.startswith('touren') else ''}" href="{prefix}touren/index.html">Touren</a></nav>
@@ -140,4 +143,4 @@ page("", "Start", f"""<div class="home"><small>Fabian Mauron</small>
 {thumbnail}
 <div><small>Tourenbuch</small><strong>Unterwegs in den Alpen</strong>
 <span>Wanderungen, Schneeschuh- und Hochtouren</span></div><b>↗</b></a></div>""")
-(out / "style.css").write_bytes((root / "style.css").read_bytes())
+(out / "style.css").write_bytes(css)

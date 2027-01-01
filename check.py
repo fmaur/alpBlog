@@ -1,4 +1,5 @@
 from html.parser import HTMLParser
+from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -10,6 +11,7 @@ class Links(HTMLParser):
         super().__init__()
         self.page = page
         self.tracks = 0
+        self.stylesheet = False
 
     def handle_starttag(self, tag, attrs):
         if tag == "polyline" and dict(attrs).get("points"):
@@ -18,6 +20,10 @@ class Links(HTMLParser):
             if key in ("href", "src"):
                 if tag == "a" and key == "href" and value == "mailto:accounts@fmaur.ch":
                     continue
+                if tag == "link" and dict(attrs).get("rel") == "stylesheet":
+                    value, _, version = value.partition("?v=")
+                    expected = sha256((DIST / "style.css").read_bytes()).hexdigest()[:12]
+                    self.stylesheet = version == expected and value.endswith("style.css")
                 target = (self.page.parent / value).resolve()
                 if not target.is_relative_to(DIST) or not target.is_file():
                     raise ValueError(f"Ungültiger Link in {self.page}: {value}")
@@ -41,6 +47,8 @@ def check():
             parser = Links(path)
             parser.feed(path.read_text(encoding="utf8"))
             parser.close()
+            if not parser.stylesheet:
+                raise ValueError(f"CSS-Version fehlt oder ist veraltet: {name}")
             if name.count("/") == 2 and not parser.tracks:
                 raise ValueError(f"Track fehlt: {name}")
     if total > 900_000_000:

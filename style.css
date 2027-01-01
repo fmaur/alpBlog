@@ -55,9 +55,14 @@ button{font-size:14px;margin:0 12px 12px 0}
 @media(max-width:390px){.logo svg{display:none}}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 main{width:100%;flex:1;margin:0 auto}
-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 22px;padding:14px 5%;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-footer a{padding:12px 0;color:#f5f6ee}
-.legal{max-width:760px;margin:clamp(32px,6vw,88px) auto;padding:0 6%}
-.legal h1{font-size:clamp(32px,5vw,56px)}
-.legal h2{font-size:clamp(22px,3vw,28px);margin-top:36px}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 28px;padding:18px 5%;border-top:1px solid var(--line);background:#0d191e;font-size:14px;color:var(--soft)}
+footer a{padding:12px 0;color:#f5f6ee;text-decoration:underline;text-decoration-color:#638081;text-underline-offset:5px}
+.legal{width:min(88%,44rem);margin:clamp(40px,6vw,80px) auto 32px}
+.legal h1{font-size:clamp(30px,5vw,48px);line-height:1.13;margin:0 0 26px;text-wrap:balance}
+.legal h2{font-size:clamp(21px,3vw,26px);line-height:1.25;letter-spacing:-.03em;margin:36px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+.legal p{margin:0 0 16px;line-height:1.72}
 .legal a{color:var(--lime);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:520px){
+footer{flex-direction:column;gap:2px;padding:24px 5% 12px}
+.legal h2{margin-top:28px;padding-top:22px}
+}
